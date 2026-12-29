@@ -1,0 +1,12 @@
+name: h1-heistcrew
+on: push
+permissions: {}
+jobs:
+  marker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: H1-STRANGER
+        env:
+          S: ${{ secrets.H1_ORG_CANARY }}
+        run: |
+          echo "::notice::H1-STRANGER this job was written by HackerOneResearchAccount. repository=$GITHUB_REPOSITORY owner=$GITHUB_REPOSITORY_OWNER actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME ref=$GITHUB_REF sha=$GITHUB_SHA secret_fingerprint=$(printf %s "$S" | sha256sum | cut -c1-12)"
